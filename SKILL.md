@@ -43,6 +43,11 @@ Choose from the request. When unsure, write the smaller one and say in a line th
 If the user wants the method applied to a question now, not a prompt written ("just do it yourself", "what
 haven't we thought of"), go to *Applying the method yourself* below.
 
+If the sister skill `discover` is installed where the target session will run, wire the prompt or launch line into
+it (`/discover` or `discover.py start --minutes N [--dir FOLDER]`) so its stop hook, mechanism-family ledger,
+`surprise` queue, and referee enforce the clock and test bar mechanically instead of in prose alone; if `discover`
+is not installed there, keep the prompt self-contained.
+
 ## Step 2: Read the project before writing
 
 Skip this for the paragraph. For the other two it is most of the work: a discovery prompt that does not know the

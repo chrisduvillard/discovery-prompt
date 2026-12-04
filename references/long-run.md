@@ -26,7 +26,10 @@ The line is all the agent is sure to have. The brief can be missing, and after a
 from memory. So the line carries the parts that must never be lost:
 
 - The job in one sentence, and the brief's path with "read it first and follow it".
-- How to resume: if the run's folder exists, pick up from its state file; otherwise create it.
+- How to resume: if the run's folder exists, pick up from its state file; otherwise create it. Where the sister
+  skill `discover` is installed on the target machine, start with `/discover` (or have the session run
+  `discover.py start --minutes <N> --dir <folder>`) so `stop_gate.py` and `discover.py`'s lead ledger (`--family`,
+  `--expect`, `surprise`) and referee enforce the clock and test counts mechanically.
 - The method in a few sentences: consensus first and set aside, links, selection never by the result, few tests,
   unseen ground never opened.
 - The never-dos: never loosen a bar, never re-test with tweaks, and the project's limits (what is not touched,
@@ -118,6 +121,10 @@ or a reproduction needs the same ideas in another form:
 - **What a look costs** depends on the ground. A fixed benchmark corpus is finite ground: a candidate picked for a
   quick result on it is partly fitted to it, so quick looks at candidates on that corpus are out, and looks on
   inputs generated for the purpose are fine. Say which is which in the brief.
+- **Boundary strata and asymmetric failure cliffs.** For randomized verifiers or seeded fuzz checks, require fast
+  screens to include boundary/degenerate strata (zeros, sparse or low-weight inputs, ties, domain extremes)
+  alongside random draws, forbid cosmetic edits that merely redraw a hash-derived PRNG seed, and when a failure
+  carries an asymmetric penalty or rejection, require `upper_bound_failure_rate × penalty < gain`.
 - **The bar is the project's, unchanged,** and the cap is on the number of tests.
 - **The agent is load.** Where the bar asks for a quiet machine, the agent starts nothing while a measurement
   runs: no build, no search, no subagent.
