@@ -5,7 +5,7 @@
 For a one-off question. Goes at the end of any prompt.
 
 ```text
-I'm not looking for the consensus answer here. Start by stating in a sentence or two what most informed people would say, and treat that as the baseline to beat rather than as your answer. Then look for where it's wrong, incomplete, or resting on an assumption that no longer holds: what is everyone taking for granted, what would have to be true for the opposite to be right, and what would someone from an unrelated field notice that insiders miss? Come up with several candidate ideas and discard the first ones that occur to you, since those are the ones everyone else has too. Give me the views you'd actually defend, each with the mechanism behind it, the reason most people have missed it, and what evidence would prove it wrong. Don't be contrarian for its own sake: where the consensus is right, say so briefly and move on. Commit to positions instead of hedging, and tell me how confident you are in each.
+I'm not looking for the consensus answer here. Start by stating in a sentence or two what most informed people would say, and treat that as the baseline to beat rather than as your answer. Then look for where it's wrong, bloated, or resting on an assumption that no longer holds: what is everyone taking for granted, what happens if you invert it or strip half the complexity away, and what would someone from an unrelated field notice that insiders miss? Come up with several candidate ideas and discard the first ones that occur to you, since those are the ones everyone else has too. Give me the views you'd actually defend, each with the mechanism behind it, the reason most people have missed it, and what evidence would prove it wrong. Don't be contrarian for its own sake: where the consensus is right, say so briefly and move on. Commit to positions instead of hedging, and tell me how confident you are in each.
 ```
 
 Why it works: the model names the average answer first and then moves away from it. "Why have people missed it"
@@ -33,7 +33,7 @@ I want something that isn't already known. One real new idea is worth more to me
 
 3. Check novelty. For each conjecture, say whether you think it already exists and where. Use search if you have it. Drop anything that restates known work.
 
-4. Try to kill each one. Make the strongest case against it and check it against everything you know. Keep only what survives. If nothing survives, say so instead of promoting a weak idea.
+4. Stress-test each one without vetoing untested ideas in prose. Name the strongest rival explanation, the 20% regime where it could fail (and whether excising that slice salvages the rest), and the single empirical check that separates truth from story. If nothing survives evidence, say so instead of promoting a weak idea.
 
 5. Make the survivors testable. For each, give the precise claim, the mechanism, a prediction that would be surprising if the claim were false, and the cheapest experiment or dataset that would settle it. If you have tools or data, run the test and report what happened.
 
@@ -63,11 +63,11 @@ Do not state a join yourself.
 published elsewhere and untried here; new. Outside searches use general terms and nothing private from the
 project.
 
-**Step 4.** The objection comes from a reader who did not write the idea: a separate agent if the session can
-start one, given the candidate without its reasoning; otherwise the session itself, saying so in its report. Ask
-for a rival explanation of the same facts and the
-observation that would separate the two. Name the traps the project's own record shows, such as a confound that
-undid an earlier result.
+**Step 4.** Stress-test from a reader who did not write the idea: a separate agent if the session can start one,
+given the candidate without its reasoning; otherwise the session itself, saying so in its report. Ask for a rival
+explanation, the regime where it breaks (80/20 salvage), and the empirical observation that separates the two —
+diagnose cleanly and withhold pre-baked fixes so the solver can find a stronger Choice C. Name the traps the
+project's own record shows, such as a confound that undid an earlier result.
 
 **Step 5, in this order.**
 - For each survivor: the claim, the mechanism, a prediction that would be surprising if the claim were false.
@@ -111,27 +111,28 @@ Here are two ideas that survived the last round, with the critiques they receive
 [IDEA A + critique]
 [IDEA B + critique]
 
-Produce four new ideas:
-1. A mutation of A: change one core assumption and follow what changes.
-2. A mutation of B: move it to a different domain, scale, or time horizon.
-3. A cross: the mechanism from A applied to the evidence or setting of B.
-4. A wildcard that addresses the same gap as either parent by a different route.
+Produce five new ideas:
+1. A diametric inversion of A: flip its core polarity or assumption (`INVERT` + `EXTREMIZE`) and follow what changes.
+2. A Ruthless Over-Cut of B: strip >=50% of its moving parts to expose the load-bearing core, or move it to a new scale/horizon.
+3. A cross (Choice C): the mechanism from A applied to the evidence or setting of B.
+4. A Temporary Rule: ban the top-2 dominant features/tools used by A and B and solve the same gap without them.
+5. A wildcard that addresses the same gap as either parent by a structurally unrelated route.
 
 Each must be a distinct claim, not a rewording of a parent. For each, state the claim, the mechanism, a prediction that would be surprising if the claim were false, and the cheapest test.
 ```
 
-Judge, in a fresh context:
+Judge (last resort only when no cheap empirical micro-audition exists; strictly blinded pairwise `k=2` in a fresh context):
 
 ```text
-Compare these two ideas. You did not write either.
+Compare these two anonymized candidates (labels and author reasoning stripped). You did not write either.
 
-[IDEA 1]
-[IDEA 2]
+[CANDIDATE 1]
+[CANDIDATE 2]
 
 For each, answer separately:
 - Novelty: does this already exist? Name the closest known work.
-- Mechanism: is there a causal story that holds together? Give the strongest objection.
+- Mechanism: is there a causal story that holds together? Give the strongest objection (without prescribing a fix).
 - Testability: is there a concrete, affordable test whose outcome could prove it wrong?
 
-Then pick the one more likely to be both new and true. An idea that sounds familiar and safe should lose to one that is riskier but has a sound mechanism and a clear test. If neither clears all three bars, say so.
+Then pick the one more likely to be both new and true (or propose a Choice C if both have complementary edges). An idea that sounds familiar and safe should lose to one that is riskier but has a sound mechanism and a clear test. If neither clears all three bars, say so.
 ```

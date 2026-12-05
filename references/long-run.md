@@ -27,7 +27,7 @@ from memory. So the line carries the parts that must never be lost:
 
 - The job in one sentence, and the brief's path with "read it first and follow it".
 - How to resume: if the run's folder exists, pick up from its state file; otherwise create it. Where the sister
-  skill `discover` (`v34+`) is installed on the target machine, start with `/discover` (or have the session run
+  skill `discover` (`v39+`) is installed on the target machine, start with `/discover` (or have the session run
   `discover.py start --minutes <N> --dir <folder>`) so `stop_gate.py` and `discover.py`'s lead ledger (`--family`,
   `--expect`, `surprise`), Zettelkasten slip-box (`zettel add '...' --abstract '...' --tags ... --link L<n>` or
   `--stdin`, plus `zettel bridge`), associative bursts (`spark` / `collide`), and sealed referee (`check` or
@@ -92,11 +92,13 @@ them. Where the brief and the project's own rules disagree, the project's rules 
    tested; published elsewhere and untried here; new. Searches are written on the card. Finding nothing is not
    proof, and the card says so. Whether published-but-untried ideas get a test is the user's call: follow their
    words ("nobody has published" means list them, do not test them), and keep the list either way.
-7. **Selection before any result.** Whether a test can conclude at all, then the footprint, then a critic that
-   wrote neither card comparing two cards of one niche. Keep the best two of each niche and one improbable card
-   drawn by lot. Children by mutation and by crossing. As many generations as the budget allows, each changing
-   something structural, before the first test. Whenever 3–4 candidates in one representation stall, force a
-   space-shift (`spark --contradiction "..."`) rather than tuning decimals.
+7. **Selection & cheap micro-auditions before unseen tests.** Where search ground or toy cases are free, run <=60s
+   empirical micro-auditions instead of debating ideas in prose (never touching Section 8's locked unseen judging
+   ground). Rank by whether the test can conclude, footprint, and blinded `k=2` pairwise comparisons. Keep the best
+   two of each niche and one improbable card drawn by lot. Children by mutation, crossing, diametric inversion, and
+   `<=50%` Ruthless Over-Cut subtraction; include one Temporary-Rules crutch-ban round and one Clean-Slate audit
+   (discarding old checklists to inspect the revised whole fresh). Whenever 3–4 candidates in one representation
+   stall, force a space-shift (`spark --contradiction "..."`) rather than tuning decimals.
 8. **The test.** The unseen ground and the plan fixed and logged before the first result. Nothing fitted. Every
    test counted, in one numbering that never resets (`discover.py check` for subgroup rules, `discover.py check --pred`
    for whole-table continuous/probabilistic models). No tuning after. Long measurements logged run by run, so an

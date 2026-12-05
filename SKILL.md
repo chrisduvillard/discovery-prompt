@@ -43,7 +43,7 @@ Choose from the request. When unsure, write the smaller one and say in a line th
 If the user wants the method applied to a question now, not a prompt written ("just do it yourself", "what
 haven't we thought of"), go to *Applying the method yourself* below.
 
-If the sister skill `discover` (`v34+`) is installed where the target session will run, wire the prompt or launch
+If the sister skill `discover` (`v39+`) is installed where the target session will run, wire the prompt or launch
 line into it (`/discover` or `discover.py start --minutes N [--dir FOLDER]`) so its stop hook, mechanism-family
 ledger (`--family`, `--expect`), `surprise` queue, Zettelkasten slip-box (`zettel add '...' --abstract '...' --tags ... --link L<n>` or `--stdin`, plus `zettel bridge`), associative collision bursts (`spark` / `collide`), search-ground diagnostics (`inspect` contradictory twins and clique homophily), and sealed-vault referee (`check` for subgroup rules or `check --pred` for whole-table continuous/probabilistic models) enforce the clock, space-shifts, and rising test bar mechanically instead of in prose alone; if `discover` is not installed there, keep the prompt self-contained.
 
@@ -76,9 +76,9 @@ The five steps of the prompt carry seven parts:
 | Consensus | Two lists, written first: what the field says, and what this project's record now believes. Beside each line, what would have to be true for it to be wrong | 1 |
 | First thoughts | The first ideas that come to mind, written down and discarded: everyone has those. Name the answers the user is tired of, and the entries of the record that already dispose of them | 1 |
 | Frontier & leverage | What the record leaves unresolved: anomalies, contradictory twins (near-identical cases with opposite outcomes), real effects nobody uses, things that worked and stopped, beliefs the data contradicted, data nobody has used, rules that changed recently — plus a decomposition of the exact score/objective showing which factor carries `10×` leverage versus `0.01%` local polish | 1 |
-| Links & space-shifts | Candidates built five ways: join two records through a shared middle term (`A -> B -> C`); push an accepted premise three steps further; transplant a relational skeleton from an unrelated science (requiring `>= 3` concrete variables/operators to map cleanly); read an anomaly or model disagreement as the signal; or shift the search space itself (target geometry, peer/clique graph inference, tail quarantine, or re-synthesizing an upstream generator instead of patching its output). Say what A, B and C are here. Things the project has already measured are ready-made halves | 2 |
+| Links & space-shifts | Candidates built six ways: join two records through a shared middle term (`A -> B -> C`); push an accepted premise three steps further or invert its polarity (`INVERT` + `EXTREMIZE`); transplant a relational skeleton from an unrelated science; read an anomaly or model disagreement as the signal; apply a Temporary Rule (ban the top-2 dominant crutches) or Ruthless Over-Cut (`<=50%` complexity subtraction); or shift the search space itself (target geometry, peer/clique graph inference, tail quarantine, or re-synthesizing an upstream generator). Say what A, B and C are here. Things the project has already measured are ready-made halves | 2 |
 | Is it new | Check the project's record, then search outside. Label each candidate: tried here; noticed here but never tested; published elsewhere and untried here; new | 3 |
-| Kill | The strongest objection, from a critic that did not write the idea. A rival explanation of the same facts, and the observation that would come out differently under each | 4 |
+| Stress-test & shade | Expose the sharpest objection, rival explanation, failing 20% slice (80/20 salvage), and the separating empirical observation from a reader who did not write the idea — without acting as a pure-prose veto on untested ideas | 4 |
 | Choose, test, stop | Rank without the result, test few, each test stated in full before it is run and run once; then stop before the unseen ground and write the exact check for the owner to run | 5 |
 
 Seven judgments go with the table. Write each one's reason into the prompt, because a session that knows the reason
@@ -88,11 +88,7 @@ applies the rule to cases the prompt did not foresee.
   conclude at all (count the cases, or the tests that fit in the time), by how much the idea could explain if
   true, and by a footprint: a trace the mechanism should leave that is not the outcome itself. The winner of many
   tries is partly luck, so an idea chosen for its result keeps less of it on unseen ground.
-- **Decide what a look costs here.** Where the test ground is finite (a history, a fixed corpus, a cohort), every
-  look at results spends some of it: the more candidates are looked at, the more the best one is fitted to that
-  ground. There, results are read late and on few. Where fresh ground is cheap (new random samples, new inputs
-  generated at will), a quick look may screen candidates, provided the judging test runs on ground the screen never
-  saw and every judging test is counted. Say in the prompt which case this project is.
+- **Decide what a look costs here.** Separate cheap empirical micro-auditions (<=60s checks on search ground, toy slices, or fresh synthetic cases — run them freely instead of debating in prose) from finite unseen judging ground (a history, fixed corpus, or held-out cohort), where every look spends statistical alpha and results are read late and on few. Say in the prompt which ground is cheap and which is locked.
 - **Keep the user's bar.** If the project defines what counts as a finding, quote it unchanged and cap the number
   of tests. Add a bar that rises with each test only where the project has none.
 - **Fix the bar before the look, and never tune after it.** An idea that tests badly is not tested again with
