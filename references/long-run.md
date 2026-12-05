@@ -27,13 +27,17 @@ from memory. So the line carries the parts that must never be lost:
 
 - The job in one sentence, and the brief's path with "read it first and follow it".
 - How to resume: if the run's folder exists, pick up from its state file; otherwise create it. Where the sister
-  skill `discover` is installed on the target machine, start with `/discover` (or have the session run
+  skill `discover` (`v34+`) is installed on the target machine, start with `/discover` (or have the session run
   `discover.py start --minutes <N> --dir <folder>`) so `stop_gate.py` and `discover.py`'s lead ledger (`--family`,
-  `--expect`, `surprise`) and referee enforce the clock and test counts mechanically.
-- The method in a few sentences: consensus first and set aside, links, selection never by the result, few tests,
-  unseen ground never opened.
-- The never-dos: never loosen a bar, never re-test with tweaks, and the project's limits (what is not touched,
-  spent, sent or installed).
+  `--expect`, `surprise`), Zettelkasten slip-box (`zettel add '...' --abstract '...' --tags ... --link L<n>` or
+  `--stdin`, plus `zettel bridge`), associative bursts (`spark` / `collide`), and sealed referee (`check` or
+  `check --pred`) enforce the clock, space-shifts, and test counts mechanically.
+- The method in a few sentences: consensus first and set aside, metric-leverage decomposition before tuning local
+  constants, cross-domain bisociations and 2-hop links, selection never by the result, few tests, unseen ground never
+  opened.
+- The never-dos: never loosen a bar, never re-test with tweaks, never spend three rounds micro-polishing a `0.01%`
+  knob inside a depleted representation without shifting the search space, and the project's limits (what is not
+  touched, spent, sent or installed).
 - The finish: a result card of numbered items, each needing a number or a quotation, printed in one message. In a
   bounded run, "nothing survived" is one of the card's two valid statuses.
 - **What to do if the brief is missing: report it and do nothing else.** Where a checker decides when the run may
@@ -67,18 +71,23 @@ them. Where the brief and the project's own rules disagree, the project's rules 
    happened to ideas chosen by their results, how often tests were too small to conclude, how the familiar ideas
    did. Without a record, the general reasons. The budget arithmetic goes here.
 3. **Before the first idea.** A check that the ground works (the test harness runs on the unchanged project); if
-   it does not, the run ends with a plain message. What to read once. The pages to write first: the consensus (the
-   field's and the project's, each line with what would make it wrong), the first thoughts (to discard), the
-   frontier (what the record leaves unresolved), and the middle terms (everything the project has already
-   measured, each with its size and where it is recorded).
+   it does not, the run ends with a plain message. Write out the exact evaluation formula and decompose which term
+   carries `10×` leverage versus `0.01%` local polish (`inspect` extreme anomalies, contradictory twins, and clique
+   homophily first when working on a table). What to read once. The pages to write first: the consensus (the field's
+   and the project's, each line with what would make it wrong), the first thoughts (to discard), the frontier (what
+   the record leaves unresolved), and the middle terms (everything the project has already measured, each with its
+   size and where it is recorded).
 4. **A candidate's card.** The chain, each step quoted from a source opened in the session, at most one step the
    agent's own guess. What makes it work and why that persists. Why most people would miss it. The expected size,
    with its arithmetic. The footprint. A rival explanation and the measurement that separates them. What would
    prove it wrong. Its honest odds.
-5. **Seeding.** Several idea generators as separate agents with no shared context, each a different mind. Half
-   read the consensus and the record; half work blind so they do not anchor on past ideas. Each discards its own
-   first five. A cap on how many run at once: three, unless the user sets another number, because parallel agents
-   are what exhaust a usage limit.
+5. **Seeding & cross-domain collisions.** Several idea generators as separate agents with no shared context, each a
+   different mind. Half read the consensus and the record; half work blind so they do not anchor on past ideas. Each
+   discards its own first five. Where `discover` is installed, run `discover.py spark` and `discover.py zettel bridge`
+   so at least two niches come from distant-domain structural analogies (requiring `>= 3` concrete variables/operators
+   to map cleanly) and transformational search-space shifts (target geometry, peer/clique inference, or upstream
+   generator replacement). A cap on how many run at once: three, unless the user sets another number, because parallel
+   agents are what exhaust a usage limit.
 6. **Is it new.** The project's record first, then outside search. The labels: tried here; noticed here but never
    tested; published elsewhere and untried here; new. Searches are written on the card. Finding nothing is not
    proof, and the card says so. Whether published-but-untried ideas get a test is the user's call: follow their
@@ -86,9 +95,11 @@ them. Where the brief and the project's own rules disagree, the project's rules 
 7. **Selection before any result.** Whether a test can conclude at all, then the footprint, then a critic that
    wrote neither card comparing two cards of one niche. Keep the best two of each niche and one improbable card
    drawn by lot. Children by mutation and by crossing. As many generations as the budget allows, each changing
-   something structural, before the first test.
+   something structural, before the first test. Whenever 3–4 candidates in one representation stall, force a
+   space-shift (`spark --contradiction "..."`) rather than tuning decimals.
 8. **The test.** The unseen ground and the plan fixed and logged before the first result. Nothing fitted. Every
-   test counted, in one numbering that never resets. No tuning after. Long measurements logged run by run, so an
+   test counted, in one numbering that never resets (`discover.py check` for subgroup rules, `discover.py check --pred`
+   for whole-table continuous/probabilistic models). No tuning after. Long measurements logged run by run, so an
    interruption or a command time limit costs one run and not the test. The unseen ground is never opened by the
    agent.
 9. **The result card and the stop.** The numbered items, mirrored in the launch line. A fresh agent rebuilds the
@@ -98,9 +109,11 @@ them. Where the brief and the project's own rules disagree, the project's rules 
    result ends the card: it is logged, not fixed and tested again. With the card goes a drafted request for the
    one look at unseen ground, which the user approves or not.
 10. **Ledgers.** One folder for the whole run. A state file, updated whenever the population or the count
-    changes, written so a stranger could resume from it. A decisions file for anything only the user can decide
-    (use the project's own if it has one): the agent writes the question down and carries on with other work. A
-    log of every plan with its hash and time, written before the plan's results. A log of every computed result,
+    changes, written so a stranger could resume from it. Atomic reusable observations and falsified traps filed in
+    the Zettelkasten slip-box (`zettel add '...' --abstract '...' --tags ... --link L<n>`, single-quoted or `--stdin`
+    when text contains `$`) so future runs inherit verified skeletons. A decisions file for anything only the user can
+    decide (use the project's own if it has one): the agent writes the question down and carries on with other work.
+    A log of every plan with its hash and time, written before the plan's results. A log of every computed result,
     never deleted.
 11. **Limits.** The project's own, quoted, stated as never crossed, and what the user's go does and does not
     cover.

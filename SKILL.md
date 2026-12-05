@@ -43,10 +43,9 @@ Choose from the request. When unsure, write the smaller one and say in a line th
 If the user wants the method applied to a question now, not a prompt written ("just do it yourself", "what
 haven't we thought of"), go to *Applying the method yourself* below.
 
-If the sister skill `discover` is installed where the target session will run, wire the prompt or launch line into
-it (`/discover` or `discover.py start --minutes N [--dir FOLDER]`) so its stop hook, mechanism-family ledger,
-`surprise` queue, and referee enforce the clock and test bar mechanically instead of in prose alone; if `discover`
-is not installed there, keep the prompt self-contained.
+If the sister skill `discover` (`v34+`) is installed where the target session will run, wire the prompt or launch
+line into it (`/discover` or `discover.py start --minutes N [--dir FOLDER]`) so its stop hook, mechanism-family
+ledger (`--family`, `--expect`), `surprise` queue, Zettelkasten slip-box (`zettel add '...' --abstract '...' --tags ... --link L<n>` or `--stdin`, plus `zettel bridge`), associative collision bursts (`spark` / `collide`), search-ground diagnostics (`inspect` contradictory twins and clique homophily), and sealed-vault referee (`check` for subgroup rules or `check --pred` for whole-table continuous/probabilistic models) enforce the clock, space-shifts, and rising test bar mechanically instead of in prose alone; if `discover` is not installed there, keep the prompt self-contained.
 
 ## Step 2: Read the project before writing
 
@@ -76,8 +75,8 @@ The five steps of the prompt carry seven parts:
 | --- | --- | --- |
 | Consensus | Two lists, written first: what the field says, and what this project's record now believes. Beside each line, what would have to be true for it to be wrong | 1 |
 | First thoughts | The first ideas that come to mind, written down and discarded: everyone has those. Name the answers the user is tired of, and the entries of the record that already dispose of them | 1 |
-| Frontier | What the record leaves unresolved: anomalies, results that contradict each other, real effects nobody uses, things that worked and stopped, beliefs the data contradicted, data nobody has used, rules that changed recently | 1 |
-| Links | Candidates built four ways: join two records through a shared middle term; push an accepted premise three steps further; transplant a result from another field; read an anomaly as the signal. Say what A, B and C are here. Things the project has already measured are ready-made halves | 2 |
+| Frontier & leverage | What the record leaves unresolved: anomalies, contradictory twins (near-identical cases with opposite outcomes), real effects nobody uses, things that worked and stopped, beliefs the data contradicted, data nobody has used, rules that changed recently — plus a decomposition of the exact score/objective showing which factor carries `10×` leverage versus `0.01%` local polish | 1 |
+| Links & space-shifts | Candidates built five ways: join two records through a shared middle term (`A -> B -> C`); push an accepted premise three steps further; transplant a relational skeleton from an unrelated science (requiring `>= 3` concrete variables/operators to map cleanly); read an anomaly or model disagreement as the signal; or shift the search space itself (target geometry, peer/clique graph inference, tail quarantine, or re-synthesizing an upstream generator instead of patching its output). Say what A, B and C are here. Things the project has already measured are ready-made halves | 2 |
 | Is it new | Check the project's record, then search outside. Label each candidate: tried here; noticed here but never tested; published elsewhere and untried here; new | 3 |
 | Kill | The strongest objection, from a critic that did not write the idea. A rival explanation of the same facts, and the observation that would come out differently under each | 4 |
 | Choose, test, stop | Rank without the result, test few, each test stated in full before it is run and run once; then stop before the unseen ground and write the exact check for the owner to run | 5 |
